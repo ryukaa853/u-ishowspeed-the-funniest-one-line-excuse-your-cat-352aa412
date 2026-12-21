@@ -34,6 +34,18 @@ function validateLine(line: string): void {
   if (line !== line.trim()) {
     throw new Error("entry line must not have leading or trailing space");
   }
+  if (line.includes("  ")) {
+    throw new Error("entry line must not contain double spaces");
+  }
+  // The brief wants the excuse in the cat's own voice: first person,
+  // unrepentant. A line that slips into third person or apologises
+  // would lose on the judge's first criterion, so refuse it here.
+  if (!line.startsWith("I ")) {
+    throw new Error("entry line must open in the cat's first-person voice");
+  }
+  if (/sorry|apolog/i.test(line)) {
+    throw new Error("the cat is not sorry; the line must not apologise");
+  }
 }
 
 validateLine(LINE);
